@@ -16,6 +16,7 @@ const DICTIONARY: Translations = {
   navEpisodes: { en: 'Episodes', hi: 'एपिसोड्स' },
   navSearch: { en: 'Search', hi: 'खोजें' },
   navAbout: { en: 'About Us', hi: 'हमारे बारे में' },
+  navContact: { en: 'Contact Us', hi: 'संपर्क करें' },
   navAdmin: { en: 'Admin Dashboard', hi: 'एडमिन डैशबोर्ड' },
   
   heroTagline: { en: 'Love Talk Podcast By Kota RJ Pawan', hi: 'कोटा आरजे पवन द्वारा लव टॉक्स पॉडकास्ट' },

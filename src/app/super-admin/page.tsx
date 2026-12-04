@@ -88,6 +88,9 @@ export default function SuperAdminDashboard() {
           <Link href="/super-admin/benefits" className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white shadow">
             25 Benefits
           </Link>
+          <Link href="/super-admin/inquiries" className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow flex items-center gap-1.5">
+            <Mail className="w-4 h-4" /> Inquiries
+          </Link>
           <Link href="/super-admin/settings" className="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white">
             <Settings className="w-4 h-4 inline" />
           </Link>
@@ -201,6 +204,12 @@ export default function SuperAdminDashboard() {
               <Sparkles className="w-5 h-5 text-brand-500 group-hover:text-white" />
               <p className="font-bold text-xs">25 Benefits</p>
               <p className="text-[10px] text-gray-400 group-hover:text-white/80">Manage Features</p>
+            </Link>
+
+            <Link href="/super-admin/inquiries" className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white transition-all space-y-1 group col-span-2">
+              <Mail className="w-5 h-5 text-emerald-500 group-hover:text-white" />
+              <p className="font-bold text-xs">Contact Inquiries Inbox</p>
+              <p className="text-[10px] text-gray-400 group-hover:text-white/80">View info@, support@, advertise@ &amp; hr@ messages</p>
             </Link>
           </div>
         </div>

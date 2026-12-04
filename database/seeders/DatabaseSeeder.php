@@ -246,7 +246,7 @@ class DatabaseSeeder extends Seeder
         SiteSetting::set('platform_name', 'Love Talk Podcast');
         SiteSetting::set('tagline', 'Real Conversations on Love, Connection & Relationships');
         SiteSetting::set('host_name', 'Kota RJ Pawan');
-        SiteSetting::set('social_telegram', 'https://t.me/lovetalkpodcast');
+        SiteSetting::set('social_telegram', 'https://t.me/lovetalkpodcast01');
         SiteSetting::set('social_instagram_channel', 'https://www.instagram.com/channel/AbbCzQrb_rbQL47c/');
         SiteSetting::set('social_facebook_group', 'https://facebook.com/groups/1036267591933452/');
         SiteSetting::set('social_arattai', 'https://aratt.ai/@lovetalk_podcast_by_kotarjpawa');
@@ -256,5 +256,9 @@ class DatabaseSeeder extends Seeder
         SiteSetting::set('social_instagram', 'https://www.instagram.com/kotarjpawan?stkn=Y2tkOGhpYTA3enph');
         SiteSetting::set('social_twitter', 'https://x.com/KOTARJPAWAN');
         SiteSetting::set('social_linkedin', 'https://www.linkedin.com/in/kotarjpawan');
+        SiteSetting::set('contact_info_email', 'info@lovetalkpodcast.in');
+        SiteSetting::set('contact_hr_email', 'hr@lovetalkpodcast.in');
+        SiteSetting::set('contact_support_email', 'support@lovetalkpodcast.in');
+        SiteSetting::set('contact_advertise_email', 'advertise@lovetalkpodcast.in');
     }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AudioStreamController;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EpisodeController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\RazorpayWebhookController;
@@ -61,8 +62,9 @@ Route::middleware(EnsureUserIsAdmin::class)->group(function () {
     Route::post('/upload', [UploadController::class, 'upload']);
 });
 
-// Newsletter Subscription
+// Newsletter Subscription & Contact Us
 Route::post('/subscribers', [SubscriberController::class, 'store']);
+Route::post('/contact', [ContactController::class, 'store']);
 
 // Super Admin Management APIs
 Route::prefix('super-admin')->middleware(EnsureUserIsSuperAdmin::class)->group(function () {
@@ -74,4 +76,7 @@ Route::prefix('super-admin')->middleware(EnsureUserIsSuperAdmin::class)->group(f
     Route::put('/users/{id}', [SuperAdminController::class, 'updateUserRole']);
     Route::get('/settings', [SuperAdminController::class, 'getSettings']);
     Route::post('/settings', [SuperAdminController::class, 'updateSettings']);
+    Route::get('/inquiries', [ContactController::class, 'index']);
+    Route::put('/inquiries/{id}', [ContactController::class, 'updateStatus']);
+    Route::delete('/inquiries/{id}', [ContactController::class, 'destroy']);
 });

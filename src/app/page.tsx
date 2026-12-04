@@ -132,7 +132,7 @@ export default function HomePage() {
               <a href="https://instagram.com/lovetalkpodcast" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-rose-400 transition-colors">
                 <Instagram className="w-4 h-4 text-rose-400" /> Instagram
               </a>
-              <a href="https://t.me/lovetalkpodcast" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
+              <a href="https://t.me/lovetalkpodcast01" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
                 <Send className="w-4 h-4 text-sky-400" /> Telegram
               </a>
             </div>
@@ -358,7 +358,7 @@ export default function HomePage() {
           </a>
 
           <a
-            href="https://t.me/lovetalkpodcast"
+            href="https://t.me/lovetalkpodcast01"
             target="_blank"
             rel="noreferrer"
             className="p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-500 transition-all flex flex-col justify-between space-y-4 group backdrop-blur-md"

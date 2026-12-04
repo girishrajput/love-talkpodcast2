@@ -81,7 +81,7 @@ export const Footer: React.FC = () => {
                 <span className="font-bold text-xs">in</span>
               </a>
               <a
-                href="https://t.me/lovetalkpodcast"
+                href="https://t.me/lovetalkpodcast01"
                 target="_blank"
                 rel="noreferrer"
                 className="w-8 h-8 rounded-lg bg-gray-800 hover:bg-sky-500 text-gray-300 hover:text-white flex items-center justify-center transition-colors"
@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="https://t.me/lovetalkpodcast" target="_blank" rel="noreferrer" className="hover:text-sky-400 transition-colors flex items-center gap-2">
+                <a href="https://t.me/lovetalkpodcast01" target="_blank" rel="noreferrer" className="hover:text-sky-400 transition-colors flex items-center gap-2">
                   <Send className="w-4 h-4 text-sky-400" /> Telegram Community
                 </a>
               </li>
@@ -171,18 +171,41 @@ export const Footer: React.FC = () => {
               <li><Link href="/episodes" className="hover:text-brand-400 transition-colors">{t('navEpisodes')}</Link></li>
               <li><Link href="/membership" className="hover:text-brand-400 transition-colors">Membership Plans (₹99/₹399)</Link></li>
               <li><Link href="/about" className="hover:text-brand-400 transition-colors">About Kota RJ Pawan</Link></li>
+              <li><Link href="/contact" className="hover:text-brand-400 transition-colors flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-brand-400" /> Contact Us</Link></li>
               <li><a href="https://open.spotify.com" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Music className="w-3.5 h-3.5 text-emerald-400" /> Spotify Podcasts</a></li>
               <li><a href="https://podcasts.apple.com" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors flex items-center gap-1.5"><Music className="w-3.5 h-3.5 text-purple-400" /> Apple Podcasts</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-          <p>© {new Date().getFullYear()} Love Talk Podcast By Kota RJ Pawan. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy-policy" className="hover:text-brand-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="hover:text-brand-400 transition-colors">Terms of Service</Link>
-            <Link href="/sitemap" className="hover:text-brand-400 transition-colors">Sitemap</Link>
+        <div className="pt-8 border-t border-gray-800 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-gray-800/40 border border-gray-800 rounded-2xl p-4">
+            <div>
+              <span className="text-gray-500 block text-[11px]">General Inquiries</span>
+              <a href="mailto:info@lovetalkpodcast.in" className="text-gray-200 hover:text-brand-400 font-mono font-semibold">info@lovetalkpodcast.in</a>
+            </div>
+            <div>
+              <span className="text-gray-500 block text-[11px]">Member & Listener Support</span>
+              <a href="mailto:support@lovetalkpodcast.in" className="text-gray-200 hover:text-emerald-400 font-mono font-semibold">support@lovetalkpodcast.in</a>
+            </div>
+            <div>
+              <span className="text-gray-500 block text-[11px]">Sponsorships & Ads</span>
+              <a href="mailto:advertise@lovetalkpodcast.in" className="text-gray-200 hover:text-amber-400 font-mono font-semibold">advertise@lovetalkpodcast.in</a>
+            </div>
+            <div>
+              <span className="text-gray-500 block text-[11px]">Careers & HR</span>
+              <a href="mailto:hr@lovetalkpodcast.in" className="text-gray-200 hover:text-purple-400 font-mono font-semibold">hr@lovetalkpodcast.in</a>
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+            <p>© {new Date().getFullYear()} Love Talk Podcast By Kota RJ Pawan. All rights reserved.</p>
+            <div className="flex flex-wrap gap-6">
+              <Link href="/contact" className="hover:text-brand-400 transition-colors">Contact Us</Link>
+              <Link href="/privacy-policy" className="hover:text-brand-400 transition-colors">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="hover:text-brand-400 transition-colors">Terms of Service</Link>
+              <Link href="/sitemap" className="hover:text-brand-400 transition-colors">Sitemap</Link>
+            </div>
           </div>
         </div>
       </div>

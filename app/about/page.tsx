@@ -30,6 +30,13 @@ import { HostSection } from '@/components/HostSection';
 export default function AboutPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactSubject, setContactSubject] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactDept, setContactDept] = useState<'info' | 'support' | 'advertise' | 'hr'>('info');
+  const [isSending, setIsSending] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   const faqs = [
     {
@@ -54,9 +61,36 @@ export default function AboutPage() {
     }
   ];
 
-  const handleContact = (e: React.FormEvent) => {
+  const handleContact = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSending(true);
+    setContactError(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: contactName,
+          email: contactEmail,
+          department: contactDept,
+          subject: contactSubject || 'About Page Inquiry',
+          message: contactMessage,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || json.error || 'Could not send message.');
+      }
+      setSubmitted(true);
+      setContactName('');
+      setContactEmail('');
+      setContactSubject('');
+      setContactMessage('');
+    } catch (err: any) {
+      setContactError(err?.message || 'Unable to send message right now.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -344,7 +378,7 @@ export default function AboutPage() {
           <a href="https://x.com" target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-900 dark:text-white hover:border-gray-900 flex items-center gap-2 shadow-sm">
             <Twitter className="w-4 h-4 text-gray-900 dark:text-white" /> X (Twitter)
           </a>
-          <a href="https://t.me/lovetalkpodcast" target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-900 dark:text-white hover:border-sky-500 flex items-center gap-2 shadow-sm">
+          <a href="https://t.me/lovetalkpodcast01" target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-900 dark:text-white hover:border-sky-500 flex items-center gap-2 shadow-sm">
             <Send className="w-4 h-4 text-sky-400" /> Telegram & WhatsApp
           </a>
           <span className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-900 dark:text-white flex items-center gap-2 shadow-sm">
@@ -404,51 +438,98 @@ export default function AboutPage() {
       </section>
 
       {/* Contact & Inquiry Form */}
-      <section className="max-w-2xl mx-auto bg-white dark:bg-gray-900 p-8 sm:p-12 rounded-3xl border border-gray-200/80 dark:border-gray-800/80 shadow-sm space-y-6">
+      <section className="max-w-3xl mx-auto bg-white dark:bg-gray-900 p-8 sm:p-12 rounded-3xl border border-gray-200/80 dark:border-gray-800/80 shadow-sm space-y-6">
         <div className="text-center space-y-2">
           <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Get in Touch with Kota RJ Pawan</h2>
-          <p className="text-xs text-gray-500">For sponsorships, guest bookings, media inquiries, or general questions</p>
+          <p className="text-xs text-gray-500">For sponsorships, guest bookings, member support, HR, or general inquiries</p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono">
+            <a href="mailto:info@lovetalkpodcast.in" className="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-brand-600 dark:text-brand-400 hover:underline">info@lovetalkpodcast.in</a>
+            <a href="mailto:support@lovetalkpodcast.in" className="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-emerald-600 dark:text-emerald-400 hover:underline">support@lovetalkpodcast.in</a>
+            <a href="mailto:advertise@lovetalkpodcast.in" className="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-amber-600 dark:text-amber-400 hover:underline">advertise@lovetalkpodcast.in</a>
+            <a href="mailto:hr@lovetalkpodcast.in" className="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-purple-600 dark:text-purple-400 hover:underline">hr@lovetalkpodcast.in</a>
+          </div>
         </div>
 
+        {contactError && (
+          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 text-center">
+            {contactError}
+          </div>
+        )}
+
         {submitted ? (
-          <div className="p-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center space-y-2 text-emerald-600 dark:text-emerald-400">
+          <div className="p-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center space-y-3 text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="w-8 h-8 mx-auto" />
             <h4 className="font-bold text-base">Message Received!</h4>
             <p className="text-xs">Thanks for writing in. Kota RJ Pawan's team will respond to your inquiry shortly.</p>
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+            >
+              Send Another Message
+            </button>
           </div>
         ) : (
           <form onSubmit={handleContact} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <input
                 type="text"
                 required
+                value={contactName}
+                onChange={(e) => setContactName(e.target.value)}
                 placeholder="Full Name *"
                 className="px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               <input
                 type="email"
                 required
+                value={contactEmail}
+                onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="Email Address *"
                 className="px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
+              <select
+                value={contactDept}
+                onChange={(e) => setContactDept(e.target.value as any)}
+                className="px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+              >
+                <option value="info">General (info@)</option>
+                <option value="support">Support (support@)</option>
+                <option value="advertise">Advertising (advertise@)</option>
+                <option value="hr">Careers / HR (hr@)</option>
+              </select>
             </div>
             <input
               type="text"
+              required
+              value={contactSubject}
+              onChange={(e) => setContactSubject(e.target.value)}
               placeholder="Subject (e.g. Sponsorship / Media Interview / Guest Inquiry)"
               className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <textarea
               required
               rows={4}
+              value={contactMessage}
+              onChange={(e) => setContactMessage(e.target.value)}
               placeholder="Your message..."
               className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-            >
-              <Send className="w-4 h-4" /> Send Message
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                disabled={isSending}
+                className="flex-1 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <Send className="w-4 h-4" /> {isSending ? 'Sending...' : 'Send Message'}
+              </button>
+              <Link
+                href="/contact"
+                className="px-5 py-3.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold text-sm text-center flex items-center justify-center gap-2 transition"
+              >
+                Open Full Contact Desk <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </form>
         )}
       </section>

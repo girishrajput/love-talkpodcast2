@@ -41,6 +41,7 @@ const sitemapData: RouteGroup[] = [
       { path: '/search', label: 'Search Episodes', description: 'Search episodes by topic, title, host, or language tags', isPublic: true },
       { path: '/membership', label: 'Membership Plans & Pricing', description: 'Compare Youth ₹99 and Professional ₹399 membership tiers', isPublic: true },
       { path: '/about', label: 'About By Kota RJ Pawan', description: 'Meet the host, podcast story, contact info & press inquiries', isPublic: true },
+      { path: '/contact', label: 'Contact Us', description: 'Official department mailboxes (info, support, advertise, hr) & inquiry form', isPublic: true },
     ]
   },
   {
@@ -65,6 +66,7 @@ const sitemapData: RouteGroup[] = [
       { path: '/super-admin/plans', label: 'Membership Plans Management', description: 'Manage Razorpay plan IDs, pricing & feature badges', isPublic: false, badge: 'Super Admin' },
       { path: '/super-admin/benefits', label: '25 Benefits Management', description: 'Add, reorder, or edit the 25 premium member benefits', isPublic: false, badge: 'Super Admin' },
       { path: '/super-admin/users', label: 'User & Role Management', description: 'Manage member roles, subscriber emails & profile statuses', isPublic: false, badge: 'Super Admin' },
+      { path: '/super-admin/inquiries', label: 'Contact Inquiries Inbox', description: 'Review & manage Contact Us form submissions across all 4 departments', isPublic: false, badge: 'Super Admin' },
       { path: '/super-admin/settings', label: 'Site Settings & Controls', description: 'Manage site branding, SEO metadata & maintenance flags', isPublic: false, badge: 'Super Admin' },
     ]
   },
@@ -126,6 +128,10 @@ export default function SitemapPage() {
   </url>
   <url>
     <loc>http://localhost:3000/about</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>http://localhost:3000/contact</loc>
     <priority>0.7</priority>
   </url>
   <url>

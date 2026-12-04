@@ -610,8 +610,15 @@ export default function PrivacyPolicyPage() {
                   http://www.lovetalkpodcast.in
                 </a>
               </div>
-              <div className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                Host: Kota RJ Pawan
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs font-mono">
+                <div>General Info: <a href="mailto:info@lovetalkpodcast.in" className="text-brand-600 underline font-bold">info@lovetalkpodcast.in</a></div>
+                <div>Support &amp; Privacy: <a href="mailto:support@lovetalkpodcast.in" className="text-brand-600 underline font-bold">support@lovetalkpodcast.in</a></div>
+                <div>Advertising: <a href="mailto:advertise@lovetalkpodcast.in" className="text-brand-600 underline font-bold">advertise@lovetalkpodcast.in</a></div>
+                <div>HR &amp; Careers: <a href="mailto:hr@lovetalkpodcast.in" className="text-brand-600 underline font-bold">hr@lovetalkpodcast.in</a></div>
+              </div>
+              <div className="text-xs font-semibold text-gray-700 dark:text-gray-300 flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span>Host: Kota RJ Pawan • Kota, Rajasthan, India</span>
+                <Link href="/contact" className="text-brand-600 underline font-bold">Open Contact Us Page →</Link>
               </div>
             </div>
           </section>

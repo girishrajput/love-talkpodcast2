@@ -34,6 +34,7 @@ export const Navbar: React.FC = () => {
     { href: '/membership', label: 'Membership' },
     { href: '/search', label: t('navSearch') },
     { href: '/about', label: t('navAbout') },
+    { href: '/contact', label: t('navContact') },
   ];
 
   if (user?.role === 'super_admin') {

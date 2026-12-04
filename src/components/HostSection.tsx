@@ -117,7 +117,7 @@ export const HostSection: React.FC = () => {
                 LinkedIn
               </a>
               <a
-                href="https://t.me/lovetalkpodcast"
+                href="https://t.me/lovetalkpodcast01"
                 target="_blank"
                 rel="noreferrer"
                 className="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-600 hover:bg-sky-500 hover:text-white dark:bg-sky-950/40 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-white border border-sky-400/20 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"

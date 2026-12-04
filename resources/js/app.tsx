@@ -17,6 +17,7 @@ import EpisodesPage from '@/app/episodes/page';
 import EpisodeDetailPage from '@/app/episodes/[slug]/page';
 import MembershipPage from '@/app/membership/page';
 import AboutPage from '@/app/about/page';
+import ContactPage from '@/app/contact/page';
 import AccountPage from '@/app/account/page';
 import AdminPage from '@/app/admin/page';
 import SuperAdminDashboard from '@/app/super-admin/page';
@@ -24,6 +25,7 @@ import SuperAdminPlans from '@/app/super-admin/plans/page';
 import SuperAdminBenefits from '@/app/super-admin/benefits/page';
 import SuperAdminUsers from '@/app/super-admin/users/page';
 import SuperAdminSettings from '@/app/super-admin/settings/page';
+import SuperAdminInquiries from '@/app/super-admin/inquiries/page';
 import LoginPage from '@/app/login/page';
 import RegisterPage from '@/app/register/page';
 import PaymentSuccessPage from '@/app/payment/success/page';
@@ -105,6 +107,9 @@ const App: React.FC = () => {
                     <Route path="/episodes/:slug" element={<EpisodeDetailWrapper />} />
                     <Route path="/membership" element={<MembershipPage />} />
                     <Route path="/about" element={<AboutPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/contact/" element={<ContactPage />} />
+                    <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
                     <Route path="/account" element={<AccountPage />} />
                     <Route path="/admin" element={<AdminPage />} />
                     <Route path="/super-admin" element={<SuperAdminDashboard />} />
@@ -117,6 +122,8 @@ const App: React.FC = () => {
                     <Route path="/super-admin/users/" element={<SuperAdminUsers />} />
                     <Route path="/super-admin/settings" element={<SuperAdminSettings />} />
                     <Route path="/super-admin/settings/" element={<SuperAdminSettings />} />
+                    <Route path="/super-admin/inquiries" element={<SuperAdminInquiries />} />
+                    <Route path="/super-admin/inquiries/" element={<SuperAdminInquiries />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/login/" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
