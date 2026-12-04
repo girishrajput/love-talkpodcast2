@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
@@ -103,6 +104,108 @@ class GoogleAuthController extends Controller
         }
 
         $user->refresh();
+        Auth::login($user, true);
+        $request->session()->regenerate();
+
+        return response()->json([
+            'success' => true,
+            'authenticated' => true,
+            'user' => [
+                'id' => $user->id,
+                'email' => $user->email,
+                'name' => $user->name,
+                'avatar_url' => $user->avatar_url,
+                'role' => $user->role instanceof UserRole ? $user->role->value : (string) $user->role,
+                'status' => $user->status instanceof UserStatus ? $user->status->value : (string) $user->status,
+                'is_admin' => $user->isAdmin(),
+                'is_super_admin' => $user->isSuperAdmin(),
+                'has_premium' => $user->hasPremiumAccess(),
+            ],
+            'membership' => $user->activeMembership,
+            'isPremium' => $user->hasPremiumAccess(),
+            'payments' => $user->payments()->latest()->take(10)->get(),
+        ]);
+    }
+
+    /**
+     * Standard Email & Password Login (supports Super Admin and registered users)
+     */
+    public function login(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+            'remember' => 'nullable|boolean',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $user = User::where('email', $email)->first();
+
+        if (!$user || !Hash::check($validated['password'], $user->password)) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Invalid email or password. Please verify your credentials.',
+            ], 401);
+        }
+
+        if ($user->status === UserStatus::SUSPENDED) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Your account has been suspended. Please contact support.',
+            ], 403);
+        }
+
+        $user->update([
+            'last_login_at' => now(),
+        ]);
+
+        Auth::login($user, (bool) ($validated['remember'] ?? true));
+        $request->session()->regenerate();
+
+        return response()->json([
+            'success' => true,
+            'authenticated' => true,
+            'user' => [
+                'id' => $user->id,
+                'email' => $user->email,
+                'name' => $user->name,
+                'avatar_url' => $user->avatar_url,
+                'role' => $user->role instanceof UserRole ? $user->role->value : (string) $user->role,
+                'status' => $user->status instanceof UserStatus ? $user->status->value : (string) $user->status,
+                'is_admin' => $user->isAdmin(),
+                'is_super_admin' => $user->isSuperAdmin(),
+                'has_premium' => $user->hasPremiumAccess(),
+            ],
+            'membership' => $user->activeMembership,
+            'isPremium' => $user->hasPremiumAccess(),
+            'payments' => $user->payments()->latest()->take(10)->get(),
+        ]);
+    }
+
+    /**
+     * One-Click Dev/Local Super Admin Login (strictly restricted to local environment / localhost)
+     */
+    public function devLogin(Request $request): JsonResponse
+    {
+        $currentHost = $request->getHost();
+        $isLocal = in_array($currentHost, ['localhost', '127.0.0.1']) || app()->environment('local');
+
+        if (!$isLocal) {
+            return response()->json(['error' => 'Dev login is only available on local environment.'], 403);
+        }
+
+        $email = $request->input('email', 'girishkumarlodhi7@gmail.com');
+        $user = User::where('email', $email)->first();
+
+        if (!$user) {
+            $user = User::where('role', UserRole::SUPER_ADMIN)->first();
+        }
+
+        if (!$user) {
+            return response()->json(['error' => 'No Super Admin account found in the database.'], 404);
+        }
+
+        $user->update(['last_login_at' => now()]);
         Auth::login($user, true);
         $request->session()->regenerate();
 

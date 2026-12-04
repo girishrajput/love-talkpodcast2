@@ -23,6 +23,8 @@ Route::middleware(['web'])->group(function () {
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
     // Google API token endpoint and Auth state
+    Route::post('/api/auth/login', [GoogleAuthController::class, 'login'])->name('api.auth.login');
+    Route::post('/api/auth/dev-login', [GoogleAuthController::class, 'devLogin'])->name('api.auth.dev-login');
     Route::post('/api/auth/google', [GoogleAuthController::class, 'authenticateGoogle'])->name('api.auth.google');
     Route::get('/api/auth/me', [GoogleAuthController::class, 'me'])->name('api.auth.me');
     Route::post('/api/auth/profile', [GoogleAuthController::class, 'updateProfile'])->name('api.auth.profile');

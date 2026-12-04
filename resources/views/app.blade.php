@@ -17,13 +17,13 @@
         <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
         <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8CXJ8LGB1"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EDLPBVV2L"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
 
-          gtag('config', 'G-N8CXJ8LGB1');
+          gtag('config', 'G-3EDLPBVV2L');
         </script>
 
         <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">

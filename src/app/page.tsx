@@ -214,7 +214,7 @@ export default function HomePage() {
         </div>
 
         {/* Categories Horizontal Scroll */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none flex-wrap">
           {categories.map((cat) => (
             <button
               key={cat}

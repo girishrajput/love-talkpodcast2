@@ -10,6 +10,8 @@ interface AuthContextType {
   isPremium: boolean;
   isLoading: boolean;
   loginWithGoogle: (authData: string | { email: string; name?: string; avatar_url?: string }) => Promise<UserProfile>;
+  loginWithPassword: (email: string, password: string, remember?: boolean) => Promise<UserProfile>;
+  devLogin: (email?: string) => Promise<UserProfile>;
   logout: () => Promise<void>;
   updateProfile: (data: Partial<UserProfile>) => Promise<void>;
   refreshSession: () => Promise<void>;
@@ -89,6 +91,60 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const loginWithPassword = async (
+    email: string,
+    password: string,
+    remember: boolean = true
+  ): Promise<UserProfile> => {
+    setIsLoading(true);
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, password, remember }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || json.message || 'Login failed. Please verify your credentials.');
+      }
+
+      setUser(json.user);
+      setMembership(json.membership);
+      setIsPremium(json.isPremium);
+      setPayments(json.payments || []);
+      return json.user;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const devLogin = async (email?: string): Promise<UserProfile> => {
+    setIsLoading(true);
+    try {
+      const res = await fetch('/api/auth/dev-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email: email || 'girishkumarlodhi7@gmail.com' }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || json.message || 'Dev login failed.');
+      }
+
+      setUser(json.user);
+      setMembership(json.membership);
+      setIsPremium(json.isPremium);
+      setPayments(json.payments || []);
+      return json.user;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const logout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST', headers: { Accept: 'application/json' } });
@@ -130,6 +186,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isPremium,
         isLoading,
         loginWithGoogle,
+        loginWithPassword,
+        devLogin,
         logout,
         updateProfile,
         refreshSession

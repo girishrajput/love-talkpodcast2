@@ -21,7 +21,7 @@ import { useAuth } from '@/context/AuthContext';
 import { UserProfile, UserRole, UserMembership } from '@/lib/types';
 
 export default function SuperAdminUsersPage() {
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, isLoading: authLoading } = useAuth();
   const [profiles, setProfiles] = useState<UserProfile[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -50,6 +50,15 @@ export default function SuperAdminUsersPage() {
   useEffect(() => {
     fetchUsers();
   }, []);
+
+  if (authLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <p className="text-xs text-gray-500 font-semibold">Verifying Super Admin Authorization...</p>
+      </div>
+    );
+  }
 
   if (!currentUser || currentUser.role !== 'super_admin') {
     return <div className="p-8 text-center text-rose-500 font-bold">403 Access Denied</div>;

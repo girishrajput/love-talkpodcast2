@@ -17,13 +17,23 @@ import {
   Settings,
   Sparkles,
   Lock,
-  PieChart
+  PieChart,
+  Loader2
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { getStoredProfiles, getStoredMemberships, getStoredPayments, getStoredEpisodes, getStoredSubscribers } from '@/lib/data';
 
 export default function SuperAdminDashboard() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <p className="text-xs text-gray-500 font-semibold">Verifying Super Admin Authorization...</p>
+      </div>
+    );
+  }
 
   // RBAC Guard
   if (!user || user.role !== 'super_admin') {
@@ -32,7 +42,7 @@ export default function SuperAdminDashboard() {
         <Lock className="w-12 h-12 text-rose-500 mx-auto" />
         <h2 className="text-xl font-bold text-gray-900 dark:text-white">403 Access Denied</h2>
         <p className="text-xs text-gray-500">Only Super Admins can access this management suite.</p>
-        <Link href="/login" className="inline-block px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs">
+        <Link href="/login" className="inline-block px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition">
           Login as Super Admin
         </Link>
       </div>

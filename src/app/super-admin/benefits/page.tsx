@@ -16,7 +16,7 @@ import { useAuth } from '@/context/AuthContext';
 import { PremiumBenefit } from '@/lib/types';
 
 export default function SuperAdminBenefitsPage() {
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const [benefits, setBenefits] = useState<PremiumBenefit[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -45,6 +45,15 @@ export default function SuperAdminBenefitsPage() {
   useEffect(() => {
     fetchBenefits();
   }, []);
+
+  if (authLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <p className="text-xs text-gray-500 font-semibold">Verifying Super Admin Authorization...</p>
+      </div>
+    );
+  }
 
   if (!user || user.role !== 'super_admin') {
     return <div className="p-8 text-center text-rose-500 font-bold">403 Access Denied</div>;

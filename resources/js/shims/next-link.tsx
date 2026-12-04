@@ -9,7 +9,7 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
   children?: React.ReactNode;
 }
 
-export const Link: React.FC<LinkProps> = ({ href, children, replace, onClick, ...props }) => {
+export const Link: React.FC<LinkProps> = ({ href, children, replace, onClick, scroll, prefetch, ...props }) => {
   const isExternal = href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:') || href.startsWith('tel:');
 
   if (isExternal) {

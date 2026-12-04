@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "laravel-8000",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["artisan", "serve", "--host=localhost", "--port=8000"],
+      "port": 8000
+    }
+  ]
+}

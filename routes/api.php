@@ -18,8 +18,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Auth Check, Google Sign-In & Session
+// Auth Check, Login, Google Sign-In & Session
 Route::get('/auth/me', [GoogleAuthController::class, 'me']);
+Route::post('/auth/login', [GoogleAuthController::class, 'login']);
+Route::post('/auth/dev-login', [GoogleAuthController::class, 'devLogin']);
 Route::post('/auth/google', [GoogleAuthController::class, 'authenticateGoogle']);
 Route::put('/auth/profile', [GoogleAuthController::class, 'updateProfile']);
 Route::post('/auth/logout', [GoogleAuthController::class, 'logout']);

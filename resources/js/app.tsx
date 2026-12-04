@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, useParams, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useParams, useLocation, Navigate } from 'react-router-dom';
 import '@/app/globals.css';
 
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -69,11 +69,20 @@ const ScrollToTop: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
-      (window as any).gtag('config', 'G-N8CXJ8LGB1', {
+      (window as any).gtag('config', 'G-3EDLPBVV2L', {
         page_path: pathname + search,
       });
     }
   }, [pathname, search]);
+  return null;
+};
+
+// Automatically normalize trailing slashes (e.g. /super-admin/ -> /super-admin)
+const TrailingSlashRedirect: React.FC = () => {
+  const { pathname, search, hash } = useLocation();
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    return <Navigate to={{ pathname: pathname.replace(/\/+$/, ''), search, hash }} replace />;
+  }
   return null;
 };
 
@@ -86,6 +95,7 @@ const App: React.FC = () => {
           <AuthProvider>
             <AudioProvider>
               <ScrollToTop />
+              <TrailingSlashRedirect />
               <div className="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 dark:bg-gray-950 dark:text-slate-100 transition-colors duration-200">
                 <Navbar />
                 <main className="flex-grow max-w-6xl mx-auto">
@@ -98,11 +108,17 @@ const App: React.FC = () => {
                     <Route path="/account" element={<AccountPage />} />
                     <Route path="/admin" element={<AdminPage />} />
                     <Route path="/super-admin" element={<SuperAdminDashboard />} />
+                    <Route path="/super-admin/" element={<SuperAdminDashboard />} />
                     <Route path="/super-admin/plans" element={<SuperAdminPlans />} />
+                    <Route path="/super-admin/plans/" element={<SuperAdminPlans />} />
                     <Route path="/super-admin/benefits" element={<SuperAdminBenefits />} />
+                    <Route path="/super-admin/benefits/" element={<SuperAdminBenefits />} />
                     <Route path="/super-admin/users" element={<SuperAdminUsers />} />
+                    <Route path="/super-admin/users/" element={<SuperAdminUsers />} />
                     <Route path="/super-admin/settings" element={<SuperAdminSettings />} />
+                    <Route path="/super-admin/settings/" element={<SuperAdminSettings />} />
                     <Route path="/login" element={<LoginPage />} />
+                    <Route path="/login/" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
                     <Route path="/payment/success" element={<PaymentSuccessPage />} />
                     <Route path="/payment/failed" element={<PaymentFailedPage />} />

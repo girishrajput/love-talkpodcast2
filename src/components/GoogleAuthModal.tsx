@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '329707801558-jqhlc0reprim6d3ptcs63iq72vctrt9d.apps.googleusercontent.com';
+const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '482546985287-9c1kadq0ijp6r53jbtp0ir4901ltguf4.apps.googleusercontent.com';
 
 export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({ isOpen, onClose, onSuccess }) => {
   const { loginWithGoogle } = useAuth();
