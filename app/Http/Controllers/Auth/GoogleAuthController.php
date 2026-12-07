@@ -187,10 +187,9 @@ class GoogleAuthController extends Controller
      */
     public function devLogin(Request $request): JsonResponse
     {
-        $currentHost = $request->getHost();
-        $isLocal = in_array($currentHost, ['localhost', '127.0.0.1']) || app()->environment('local');
-
-        if (!$isLocal) {
+        // Gate on the app environment only. The Host header is client-controlled, so it must never
+        // be used to decide whether a passwordless admin login is allowed.
+        if (!app()->environment('local')) {
             return response()->json(['error' => 'Dev login is only available on local environment.'], 403);
         }
 
